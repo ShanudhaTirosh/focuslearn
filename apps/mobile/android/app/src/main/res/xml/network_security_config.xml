@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">eduapp-api.shanutechx.com</domain>
+        <!-- Add your Cloudflare / origin leaf + backup SHA-256 pins before release -->
+    </domain-config>
+</network-security-config>

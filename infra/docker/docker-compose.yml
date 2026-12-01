@@ -1,0 +1,33 @@
+# Pinned self-hosted PostgreSQL + Supabase-compatible pilot stack (<= 500 devices)
+services:
+  postgres:
+    image: supabase/postgres:15.8.1.044
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-focuslearn}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ../../backend/supabase/migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  edge-runtime:
+    image: supabase/edge-runtime:v1.67.4
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      FCM_HTTP_V1_ENDPOINT: ${FCM_HTTP_V1_ENDPOINT}
+      FCM_ACCESS_TOKEN: ${FCM_ACCESS_TOKEN}
+    volumes:
+      - ../../backend/supabase/functions:/home/deno/functions:ro
+    command: ["start", "--main-service", "/home/deno/functions"]
+    ports:
+      - "127.0.0.1:54321:9000"
+
+volumes:
+  pg_data:
