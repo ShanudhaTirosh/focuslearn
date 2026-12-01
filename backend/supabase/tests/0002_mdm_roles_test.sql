@@ -11,7 +11,7 @@ select ok(
     where proname = 'current_user_role'
       and pronamespace = 'public'::regnamespace
       and prosecdef = true
-      and proconfig @> array['search_path=']
+      and proconfig @> array['search_path=""']
   ),
   'current_user_role() is SECURITY DEFINER with empty search_path'
 );
@@ -22,7 +22,7 @@ select ok(
     where proname = 'is_admin'
       and pronamespace = 'public'::regnamespace
       and prosecdef = true
-      and proconfig @> array['search_path=']
+      and proconfig @> array['search_path=""']
   ),
   'is_admin() is SECURITY DEFINER with empty search_path'
 );
@@ -33,7 +33,7 @@ select ok(
     where proname = 'is_guardian_of'
       and pronamespace = 'public'::regnamespace
       and prosecdef = true
-      and proconfig @> array['search_path=']
+      and proconfig @> array['search_path=""']
   ),
   'is_guardian_of() is SECURITY DEFINER with empty search_path'
 );
